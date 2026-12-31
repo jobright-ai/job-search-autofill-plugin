@@ -1,21 +1,35 @@
-MIT License
+Jobright.ai Proprietary Plugin License
 
-Copyright (c) 2026 Jobright.ai
+Copyright (c) 2026 Jobright.ai. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository and its contents (including plugin manifests, skills,
+commands, documentation, icons, and local helper scripts, collectively the
+"Plugin") are proprietary software and confidential work product owned by
+Jobright.ai.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Permitted Use and Platform Distribution
+   Subject to your compliance with the Jobright Terms of Service
+   (https://jobright.ai/legal/service) and Privacy Policy
+   (https://jobright.ai/legal/privacy), Jobright.ai grants:
+   (a) End users a limited, non-exclusive, non-transferable, revocable
+       license to install and run the Plugin solely to interact with official
+       Jobright.ai services through supported AI hosts (including Anthropic's
+       Claude products); and
+   (b) Platform operators (including Anthropic, PBC) a limited,
+       non-exclusive, revocable license to host, index, scan, distribute,
+       and execute the Plugin through their official plugin directories and
+       marketplaces for end users.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Restrictions
+   Except as expressly permitted above or required by applicable law, you may
+   not copy, modify, adapt, translate, redistribute, sublicense, sell, or
+   create derivative works from the Plugin (including its skills, prompts,
+   or scripts) for any commercial or competitive purpose without prior
+   written permission from Jobright.ai.
+
+3. Disclaimer
+   THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+For licensing inquiries, contact support@jobright.ai.

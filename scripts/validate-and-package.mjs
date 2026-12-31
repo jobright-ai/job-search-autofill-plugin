@@ -103,7 +103,6 @@ function validatePluginRepo() {
 
   assert.equal(manifest.name, 'jobright-job-search');
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/, `Invalid manifest version: ${manifest.version}`);
-  assert.equal(manifest.license, 'MIT');
   assert.equal(manifest.privacyPolicyUrl, 'https://jobright.ai/legal/privacy');
   assert.equal(manifest.commands, './commands/');
   assert.equal(manifest.skills, './skills/');

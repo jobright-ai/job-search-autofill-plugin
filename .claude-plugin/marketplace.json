@@ -9,12 +9,12 @@
   },
   "metadata": {
     "description": "Official Jobright career agent plugins, MCP Apps UI widgets, and skills for Claude.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "jobright-job-search",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "AI job search with resume Match Scores, synced Job Filters, and parallel ATS Autofill.",
       "author": {
         "name": "Jobright.ai",
@@ -23,7 +23,6 @@
       },
       "homepage": "https://jobright.ai",
       "repository": "https://github.com/jobright-ai/job-search-autofill-plugin",
-      "license": "MIT",
       "category": "productivity",
       "keywords": [
         "job-search",

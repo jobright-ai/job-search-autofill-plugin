@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jobright-ai/job-search-autofill-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/jobright-ai/job-search-autofill-plugin/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/jobright-ai/job-search-autofill-plugin?label=release)](https://github.com/jobright-ai/job-search-autofill-plugin/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![License: Proprietary](https://img.shields.io/badge/license-Proprietary-lightgrey.svg)](./LICENSE)
 
 Official Claude plugin for [Jobright.ai](https://jobright.ai). It connects Claude to Jobright's remote MCP server (`https://agent.jobright.ai/mcp`) so you can search active job openings matched to your resume, keep your saved Job Filters and applied history synced with `jobright.ai`, and autofill up to 10 ATS applications in parallel in your local browser.
 
@@ -16,7 +16,7 @@ Install directly from the **Claude Plugin Marketplace**:
 2. Search for **Job Search by Jobright** and click **Install**.
 3. Click **Connect** when prompted, then sign in or create a free Jobright account through OAuth 2.1 at `https://jobright.ai`.
 
-If your organization manages a custom plugin catalog, administrators can add `https://github.com/jobright-ai/job-search-autofill-plugin` as a GitHub marketplace source or upload `claude-remote-plugin-v1.0.0.zip` from [GitHub Releases](https://github.com/jobright-ai/job-search-autofill-plugin/releases/latest).
+If your organization manages a custom plugin catalog, administrators can add `https://github.com/jobright-ai/job-search-autofill-plugin` as a GitHub marketplace source or upload `claude-remote-plugin-v1.0.1.zip` from [GitHub Releases](https://github.com/jobright-ai/job-search-autofill-plugin/releases/latest).
 
 ### Claude Code (CLI)
 
@@ -113,4 +113,4 @@ This validates all manifests, checks YAML frontmatter and character limits on ev
 
 ## License
 
-MIT License. Copyright (c) 2026 Jobright.ai. See [LICENSE](./LICENSE).
+Proprietary. Copyright (c) 2026 Jobright.ai. All rights reserved. Use of this plugin is governed by the [Jobright Terms of Service](https://jobright.ai/legal/service). See [LICENSE](./LICENSE) for details.
