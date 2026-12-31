@@ -1,0 +1,39 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jobright-career-plugins",
+  "description": "Official Jobright career agent plugins, MCP Apps UI widgets, and skills for Claude.",
+  "owner": {
+    "name": "Jobright.ai",
+    "email": "support@jobright.ai",
+    "url": "https://jobright.ai"
+  },
+  "metadata": {
+    "description": "Official Jobright career agent plugins, MCP Apps UI widgets, and skills for Claude.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "jobright-job-search",
+      "version": "1.0.0",
+      "description": "AI job search with resume Match Scores, synced Job Filters, and parallel ATS Autofill.",
+      "author": {
+        "name": "Jobright.ai",
+        "email": "support@jobright.ai",
+        "url": "https://jobright.ai"
+      },
+      "homepage": "https://jobright.ai",
+      "repository": "https://github.com/jobright-ai/job-search-autofill-plugin",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "job-search",
+        "career",
+        "resume",
+        "autofill",
+        "mcp-apps",
+        "jobright"
+      ],
+      "source": "./"
+    }
+  ]
+}

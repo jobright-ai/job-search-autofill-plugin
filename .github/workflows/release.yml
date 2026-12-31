@@ -1,0 +1,100 @@
+name: Release Claude Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Validate, Package & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install zip utility
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Resolve version and verify tag alignment
+        id: version
+        shell: bash
+        run: |
+          MANIFEST_VERSION=$(node -p "require('./.claude-plugin/plugin.json').version")
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            TAG_VERSION="${TAG#v}"
+            if [[ "${TAG_VERSION}" != "${MANIFEST_VERSION}" ]]; then
+              echo "::error::Tag ${TAG} does not match .claude-plugin/plugin.json version ${MANIFEST_VERSION}"
+              exit 1
+            fi
+          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            TAG="v${MANIFEST_VERSION}"
+            if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+              TAG_SHA=$(git rev-list -n 1 "refs/tags/${TAG}")
+              if [[ "${TAG_SHA}" != "${HEAD_SHA}" ]]; then
+                echo "::error::Existing tag ${TAG} points to ${TAG_SHA}, not main HEAD ${HEAD_SHA}"
+                exit 1
+              fi
+            fi
+          else
+            echo "::error::Releases may only be published from main or a v* tag (current ref: ${GITHUB_REF})"
+            exit 1
+          fi
+          echo "version=${MANIFEST_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "sha=${HEAD_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate and package Claude plugin ZIP
+        run: node scripts/validate-and-package.mjs --package
+
+      - name: Upload packaged plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-remote-plugin-${{ steps.version.outputs.tag }}-${{ github.run_number }}
+          path: |
+            dist/claude-remote-plugin-${{ steps.version.outputs.tag }}.zip
+            dist/SHA256SUMS.txt
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ steps.version.outputs.sha }}
+          name: ${{ steps.version.outputs.tag }}
+          prerelease: false
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            ### Job Search by Jobright for Claude (${{ steps.version.outputs.tag }})
+
+            - **Claude.ai / Cowork / Claude Desktop (recommended)**: Open the **Claude Plugin Marketplace**, search for **Job Search by Jobright**, and click **Install**.
+            - **Claude Code Marketplace**:
+              ```bash
+              /plugin marketplace add https://github.com/${{ github.repository }}
+              /plugin install jobright-job-search@jobright-career-plugins
+              ```
+            - **Team / Enterprise manual ZIP upload**: Download `claude-remote-plugin-${{ steps.version.outputs.tag }}.zip` below.
+            - **Remote MCP Server**: `https://agent.jobright.ai/mcp` (OAuth 2.1 + PKCE)
+          files: |
+            dist/claude-remote-plugin-${{ steps.version.outputs.tag }}.zip
+            dist/SHA256SUMS.txt

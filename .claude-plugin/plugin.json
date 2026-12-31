@@ -1,0 +1,39 @@
+{
+  "name": "jobright-job-search",
+  "version": "1.0.0",
+  "description": "Search fresh, active jobs matched to your resume, sync saved Job Filters with jobright.ai, and autofill multiple ATS applications in parallel across Workday, Greenhouse, Lever, and Ashby.",
+  "author": {
+    "name": "Jobright.ai",
+    "email": "support@jobright.ai",
+    "url": "https://jobright.ai"
+  },
+  "homepage": "https://jobright.ai",
+  "privacyPolicyUrl": "https://jobright.ai/legal/privacy",
+  "repository": "https://github.com/jobright-ai/job-search-autofill-plugin",
+  "license": "MIT",
+  "keywords": [
+    "job-search",
+    "jobright",
+    "autofill",
+    "job-application",
+    "career",
+    "resume",
+    "resume-matching",
+    "ats",
+    "remote-jobs",
+    "tech-jobs",
+    "new-grad",
+    "hiring",
+    "job-board",
+    "workday",
+    "greenhouse",
+    "lever",
+    "ashby",
+    "job-alerts",
+    "career-copilot",
+    "application-tracker"
+  ],
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

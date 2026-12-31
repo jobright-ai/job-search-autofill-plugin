@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Manifests, Skills & Packaging
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install zip utility
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Validate plugin structure and build ZIP
+        run: node scripts/validate-and-package.mjs --package
+
+      - name: Verify packaged ZIP entries
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./.claude-plugin/plugin.json').version")
+          ZIP="dist/claude-remote-plugin-v${VERSION}.zip"
+          unzip -Z1 "${ZIP}" | tee /tmp/zip-entries.txt
+          grep -qx '.claude-plugin/plugin.json' /tmp/zip-entries.txt
+          grep -qx '.mcp.json' /tmp/zip-entries.txt
+          grep -qx 'LICENSE' /tmp/zip-entries.txt
+          grep -qx 'README.md' /tmp/zip-entries.txt
+          ! grep -qE '(^|/)\.github/|(^|/)scripts/validate-and-package\.mjs|(^|/)\.DS_Store|-zh\.md$' /tmp/zip-entries.txt

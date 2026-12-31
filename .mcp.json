@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jobright-job-search": {
+      "type": "http",
+      "url": "https://agent.jobright.ai/mcp"
+    }
+  }
+}
